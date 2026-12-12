@@ -1,0 +1,10 @@
+file	measure	count
+xanthomonas_assm_accs.txt	accession_rows	74
+xanthomonas_assm_accs.txt	distinct_accessions	68
+genomes.txt	accession_rows	71
+genomes.txt	distinct_accessions	68
+ANI/query_list.txt	nonblank_paths	53
+ANI/ref_list.txt	nonblank_paths	53
+phaME_output/test_all.fasttree	terminal_labels	54
+iTOL_output/Harrison_et_al_2023-newick.txt	terminal_labels	67
+iTOL_output/version-1_preprint_newick.txt	terminal_labels	47

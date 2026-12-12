@@ -1,105 +1,45 @@
-# Draft genome sequences for ten strains of _Xanthomonas_ species that have phylogenomic importance
+# Ten *Xanthomonas* draft genomes in phylogenetic context
 
-This repository contains supporting files for the phylogenetic tree presented in this paper: 
-**Harrison, J., Hussain, R. M. F., Greer, S. F., Ntoukakis, V., Aspin, A., Vicente, J. G., Grant, M., & Studholme, D. J. (2023)**. Draft genome sequences for ten strains of _Xanthomonas_ species that have phylogenomic importance. _Access Microbiology_, **5**, acmi000532.v3. https://doi.org/10.1099/acmi.0.000532.v3.
+Figure 1 places ten newly sequenced strains among representatives of the genus. Black stars mark the new genomes in the published figure.
 
-Central to that paper is a phylogenomic tree presented in Figure 1. Here we present the methods used to generate that tree and other analyses in the manuscript.
+Harrison J, Hussain RMF, Greer SF, Ntoukakis V, Aspin A, Vicente JG, Grant M & Studholme DJ (2023). [Draft genome sequences for ten strains of *Xanthomonas* species that have phylogenomic importance](https://doi.org/10.1099/acmi.0.000532.v3). *Access Microbiology* **5**, 000532.v3.
 
-- The phylogenomic tree is  available for view, download and editing at IToL here: https://itol.embl.de/tree/14417314677481871680274619.
-- An earlier version of the tree, mentined in the preprint is available here: https://itol.embl.de/tree/14417323151194831652118997.
+## Figure 1 and tree downloads
 
+[Figure 1 in iTOL](https://itol.embl.de/tree/14417314677481871680274619) · [PDF](iTOL_output/Harrison_et_al_2023.pdf) · [SVG](iTOL_output/Harrison_et_al_2023.svg) · [PNG](iTOL_output/Harrison_et_al_2023.png)
 
-### Get this repo
-```
-git clone https://github.com/davidjstudholme/phylogenomics-Xanthomonas-1.git
-```
+| Tree file | Tips | Use |
+| --- | ---: | --- |
+| [Harrison et al. 2023 Newick](iTOL_output/Harrison_et_al_2023-newick.txt) | 67 | Start here for the article-era export. Also available as [NEXUS](iTOL_output/Harrison_et_al_2023-nexus.txt) and [phyloXML](iTOL_output/Harrison_et_al_2023-phyloXML.txt). |
+| [Preprint Newick](iTOL_output/version-1_preprint_newick.txt) | 47 | Earlier comparison, with its own [iTOL view](https://itol.embl.de/tree/14417323151194831652118997). |
+| [PhaME FastTree output](phaME_output/test_all.fasttree) | 54 | Archived analysis output. Its tip count differs from both iTOL exports. |
 
-### Download _datasets_ from the NCBI's command line tools
-```
-curl -o datasets 'https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v1/linux-amd64/datasets'
-chmod u+x datasets
-```
+The archive does not establish the exact processing history connecting these three trees. Use the published figure for its annotations and cite the specific file when reusing a tree.
 
-### Create genomes/ directory and download genome assemblies 
-```
-mkdir genomes
-```
+## Methods and supporting data
 
-### Enter the genomes/ directory
-```
-cd genomes
-```
+[Historical study instructions](HISTORICAL_METHODS.md) · [Assembly accessions](xanthomonas_assm_accs.txt) · [Genome labels](genomes.txt) · [Naming script](rename_files.pl) · [CheckM records](checkm/)
 
-### Download genome sequences into the genomes/ directory
-The list of genomes to be downloaded by the _datasets_ tool is specified in this file: [xanthomonas_assm_accs.txt](./xanthomonas_assm_accs.txt).
-```
-ln -s ../phylogenomics-Xanthomonas-1/xanthomonas_assm_accs.txt .
-ln -s ../datasets .
-./datasets download genome accession --inputfile xanthomonas_assm_accs.txt  --exclude-gff3 --exclude-protein --exclude-rna --exclude-genomic-cds --filename xanthomonas_genome_assemblies.zip
+The [PhaME configuration](phame.ctl) selects FastTree. The download list contains 74 rows and 68 distinct versioned accessions. The naming table has 71 uncommented accession rows covering 68 distinct identifiers. Repeated rows help explain why counting lines gives a different answer from counting distinct accessions.
 
-unzip xanthomonas_genome_assemblies.zip
-ln -s ncbi_dataset/data/GCA_*/GCA_*.fna .
-ls *.fna
-```
+The [FastANI queries](ANI/query_list.txt) and [references](ANI/ref_list.txt) are identical lists of 53 paths. The [matrix](ANI/all-versus-all.fastANI.out.matrix) header also reports 53. See the [pairwise output](ANI/all-versus-all.fastANI.out) and the archived summaries below.
 
-### Rename the genome sequence files with names of the bacterial strains
-This step uses a Perl script [rename_files.pl](./rename_files.pl) to generate symbolic links to each genome,
-with more informative names that can be used for input into PhaME. The genomes and their informative names are specified in
-file [genomes.txt](./genomes.txt).
-```
-perl ../phylogenomics-Xanthomonas-1/rename_files.pl  ../phylogenomics-Xanthomonas-1/genomes.txt
-```
+| Scope | Matrix | PDF |
+| --- | --- | --- |
+| Full ANI panel | [CSV](ANI/all.matrix.csv) | [PDF](ANI/all.pdf) |
+| *X. citri* | [CSV](ANI/citri.matrix.csv) | [PDF](ANI/citri.pdf) |
+| *X. euvesicatoria* | [CSV](ANI/euvesicatoria.matrix.csv) | [PDF](ANI/euvesicatoria.pdf) |
+| *X. phaseoli* | [CSV](ANI/phaseoli.matrix.csv) | [PDF](ANI/phaseoli.pdf) |
 
-### Exit the genomes/ direcory
-```
-cd -
-```
+## Archive notes
 
-### Set-up the ref/ directory
-```
-mkdir ref
-cd ref
-ln -s ../genomes/X._campestris_pv._campestris_ATCC_33913_T_PT.fasta .
-cd -
-```
+The [original instructions](HISTORICAL_METHODS.md) preserve the previous README verbatim, including its historical software options and working paths. The ANI lists contain paths relative to the original analysis environment. The archive documents a completed study. The analyses have not been rerun for this guide.
 
-### Set-up the workdir/ directory
-```
-mkdir workdir
-cd workdir
-ln -s ../genomes/*.contig .
-cd -
-```
+[File counts](archive_counts.tsv) describe individual files. Accession rows, tree tips and ANI paths measure different things. To verify the counts offline from the repository root, use Python 3 and diff. No output indicates agreement.
 
-### Run PhaME
-**Shakya, M., Ahmed, S.A., Davenport, K.W. et al.** (2020). Standardized phylogenetic and molecular evolutionary
-analysis applied to species across the microbial tree of life. _Sci Rep_ 10, 1723.https://doi.org/10.1038/s41598-020-58356-1
-
-Phame requires a configuration file [phame.ctl](./phame.ctl).
-This assumes that you have already created a Conda envirinment called _phame_env_ and installed PhaME into it.
-This step can take a long time, so it is recommended to run it inside a _screen_ session.
+```bash
+python3 archive_counts.py | diff -u archive_counts.tsv -
 ```
-screen
-conda activate phame_env
-cp phylogenomics-Xanthomonas-1/phame.ctl .
-phame ./phame.ctl
-```
-This generates a bootstrapped tree [test_all.fasttree](./phaME_output/test_all.fasttree).
-
-### Calculate average nucleotide identity using fastANI
-This assumes that you have already created a Conda envirinment called _fastani_env_ and installed fastANI into it.
-This step can take a long time, so it is recommended to run it inside a _screen_ session.
-Input files are required, which list the genomes to be included in the ANI calculations:
-- [query_list.txt](./ANI/query_list.txt)
-- [ref_list.txt](./ANI/ref_list.txt)
-```
-screen
-conda activate fastani_env
-fastANI --ql query_list.txt --rl ref_list.txt -o all-versus-all.fastANI.out -t 6 --visualize --matrix
-```
-This generates these output files:
-- [all-versus-all.fastANI.out](./ANI/all-versus-all.fastANI.out)
-- [all-versus-all.fastANI.out.matrix](./ANI/all-versus-all.fastANI.out.matrix)
 
 ## Related publications and repositories
 
