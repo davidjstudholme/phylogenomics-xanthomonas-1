@@ -101,4 +101,10 @@ This generates these output files:
 - [all-versus-all.fastANI.out](./ANI/all-versus-all.fastANI.out)
 - [all-versus-all.fastANI.out.matrix](./ANI/all-versus-all.fastANI.out.matrix)
 
+## Related publications and repositories
 
+- [Phylogenomics of Xanthomonas: pathovar transfers](https://github.com/davidjstudholme/phylogenomics-xanthomonas-2): companion published study of transfers into *X. euvesicatoria*.
+- [NCPPB Xanthomonas genome reassessment](https://github.com/davidjstudholme/ncppb-xanthomonas): separate ongoing taxonomic study.
+- [Bacterial genome assembly catalogue](https://github.com/davidjstudholme/assembling-bacterial-genomes): assembly provenance and accession reconciliation.
+
+These projects use different analysis sets. Check exact assembly versions before comparing results.
